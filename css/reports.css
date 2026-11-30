@@ -117,7 +117,7 @@
 .report-card .report-category {
   display: grid;
   grid-column: 1;
-  grid-row: 1 / span 3;
+  grid-row: 1 / span 4;
   width: 52px;
   height: 52px;
   align-self: start;
@@ -129,10 +129,29 @@
   font-size: 21px;
 }
 
-/* Titre, badge et lieu à côté de l'icône */
-.report-card .report-title {
+/* Numéro, titre, badge et lieu à côté de l'icône */
+.report-card .report-id {
+  display: flex;
   grid-column: 2;
   grid-row: 1;
+  align-items: center;
+  gap: 4px;
+  margin: 0 0 2px;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.report-card .report-id::before {
+  content: "\f145";
+  color: var(--color);
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+}
+.report-card .report-title {
+  grid-column: 2;
+  grid-row: 2;
   margin: 0 0 6px;
   overflow-wrap: anywhere;
   color: var(--ink);
@@ -143,7 +162,7 @@
 }
 .report-card .report-author {
   grid-column: 2;
-  grid-row: 4;
+  grid-row: 5;
   margin: 4px 0 0;
   color: var(--muted);
   font-size: 12px;
@@ -159,7 +178,7 @@
 }
 .report-badge {
   grid-column: 2;
-  grid-row: 2;
+  grid-row: 3;
   justify-self: start;
   margin-bottom: 6px;
   padding: 4px 10px;
@@ -173,7 +192,7 @@
 .report-card .report-location {
   display: flex;
   grid-column: 2;
-  grid-row: 3;
+  grid-row: 4;
   align-items: baseline;
   gap: 6px;
   margin: 0;
@@ -283,7 +302,7 @@
 }
 .report-card .report-status {
   grid-column: 3;
-  grid-row: 1;
+  grid-row: 1 / span 2;
   align-self: start;
   justify-self: end;
   max-width: 30vw;

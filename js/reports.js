@@ -53,6 +53,11 @@ shownReports.forEach((report) => {
     status.textContent = report.status || "En attente de traitement";
     status.classList.add("report-status");
 
+    const id = document.createElement("p");
+    id.textContent = `Réf : ${report.id}`;
+    id.classList.add("report-id");
+
+    card.appendChild(id);
     card.appendChild(category);
     card.appendChild(title);
     card.appendChild(author);
