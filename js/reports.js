@@ -11,17 +11,6 @@ const categoryIcones = {
 
 const userId = JSON.parse(localStorage.getItem("currentUser"))?.id;
 
-// initialize confirmations for old reports
-reports.forEach((report) => {
-    if (!Array.isArray(report.confirmedBy)) {
-        report.confirmedBy = [];
-    }
-
-    report.confirmations = report.confirmedBy.length;
-});
-
-localStorage.setItem("reports", JSON.stringify(reports));
-
 const shownReports = (reportList.hasAttribute("data-mine")
     ? reports.filter((report) => report.userId && report.userId === userId)
     : reports).reverse();
@@ -64,55 +53,6 @@ shownReports.forEach((report) => {
     status.textContent = report.status || "En attente de traitement";
     status.classList.add("report-status");
 
-    const confirmer = document.createElement("button");
-
-    confirmer.classList.add("confirm-button");
-
-    const dejaConfirme = userId && report.confirmedBy.includes(userId);
-
-    confirmer.classList.toggle("confirmed", !!dejaConfirme);
-
-    // the author cannot confirm their own report
-    if (report.userId === userId) {
-        confirmer.disabled = true;
-    }
-
-    confirmer.textContent = dejaConfirme ? "Confirmé" : "Confirmer";
-
-    const confirmations = document.createElement("p");
-    confirmations.textContent = report.confirmations + " confirmations";
-    confirmations.classList.add("report-confirmations");
-
-    confirmer.addEventListener("click", () => {
-
-        if (!userId) {
-            window.location.href = "../pages/login.html";
-            return;
-        }
-
-        const index = report.confirmedBy.indexOf(userId);
-
-        if (index === -1) {
-            report.confirmedBy.push(userId);
-        }
-        else {
-            report.confirmedBy.splice(index, 1);
-        }
-
-        report.confirmations = report.confirmedBy.length;
-
-        const dejaConfirme = report.confirmedBy.includes(userId);
-
-        confirmer.textContent = dejaConfirme ? "Confirmé" : "Confirmer";
-
-        confirmer.classList.toggle("confirmed", dejaConfirme);
-
-        confirmations.textContent = report.confirmations + " confirmations";
-
-        localStorage.setItem("reports", JSON.stringify(reports));
-
-    });
-
     card.appendChild(category);
     card.appendChild(title);
     card.appendChild(author);
@@ -128,9 +68,6 @@ shownReports.forEach((report) => {
         image.classList.add("report-image");
         card.appendChild(image);
     }
-
-    card.appendChild(confirmations);
-    card.appendChild(confirmer);
 
     reportList.appendChild(card);
 

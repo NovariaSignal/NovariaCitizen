@@ -102,19 +102,27 @@
           ></textarea>
           <p><span id="count">0</span>/200 caractères</p>
 
-          <label for="location"
-            >Où se trouve l’incident ? <span class="required">*</span></label
-          >
+          <label for="location">
+              Où se trouve l’incident ? <span class="required">*</span>
+          </label>
+
           <div class="location-input">
-            <i class="fa-solid fa-location-dot"></i
-            ><input
-              id="location"
-              name="location"
-              maxlength="100"
-              placeholder="Adresse ou lieu à Novaria"
-              required
-            />
+              <i class="fa-solid fa-location-dot"></i>
+              <input
+                  id="location"
+                  name="location"
+                  maxlength="100"
+                  placeholder="Adresse ou lieu à Novaria"
+                  required
+              />
           </div>
+
+          <button type="button" id="get-location" class="location-button">
+              <i class="fa-solid fa-magnifying-glass-location"></i>
+              Utiliser ma position
+          </button>
+
+          <p id="location-message"></p>
 
           <label class="image-label" for="image"
             >Photo de l’incident <span class="optional">(facultatif)</span></label
@@ -145,6 +153,22 @@
             Publier le signalement <i class="fa-solid fa-arrow-right"></i>
           </button>
         </form>
+        
+        <div class="report-confirmation">
+          <h2> <i class="fa-solid fa-circle-check"></i>Signalement crée avec succès !</h2>
+          <p> Numéro : <span id="report-number"></span></p>
+          <p> Titre : <span id="report-title"></span></p>
+          <p> Catégorie : <span id="report-category"></span></p>
+          <p> Localisation : <span id="report-location"></span></p>
+          <p> Description : <span id="report-description"></span></p>
+          <p> Image : <span id="report-image"></span></p>
+          <p class="countdown-text">
+             Redirection vers la page des signalements dans
+            <span id="countdown">5</span>
+            secondes
+          </p>
+        </div>
+
       </section>
 
 
