@@ -57,12 +57,33 @@ shownReports.forEach((report) => {
     id.textContent = `Réf : ${report.id}`;
     id.classList.add("report-id");
 
+    const createdAt = new Date(report.createdAt);
+
+    const dateText = createdAt.toLocaleDateString("fr-FR", {
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+    });
+
+    const timeText = createdAt.toLocaleTimeString("fr-FR", {
+        hour: "2-digit",
+        minute: "2-digit",
+    });
+
+    const date = document.createElement("p");
+    date.classList.add("report-date");
+
+    const dateIcon = document.createElement("i");
+    dateIcon.classList.add("fa-regular", "fa-calendar");
+    date.append(dateIcon, `${dateText} à ${timeText}`);
+
     card.appendChild(id);
     card.appendChild(category);
     card.appendChild(title);
     card.appendChild(author);
     card.appendChild(badge);
     card.appendChild(location);
+    card.appendChild(date);
     card.appendChild(status);
     card.appendChild(description);
 

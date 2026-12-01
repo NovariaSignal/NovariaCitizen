@@ -208,6 +208,19 @@
   font-size: 12px;
   font-weight: 900;
 }
+.report-card .report-date {
+  grid-column: 2;
+  grid-row: 6;
+  margin: 0;
+  padding-top: 8px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+.report-card .report-date i {
+  margin-right: 6px;
+  color: var(--color);
+}
 
 /* Description et photo */
 .report-card .report-description {
