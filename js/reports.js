@@ -53,11 +53,37 @@ shownReports.forEach((report) => {
     status.textContent = report.status || "En attente de traitement";
     status.classList.add("report-status");
 
+    const id = document.createElement("p");
+    id.textContent = `Réf : ${report.id}`;
+    id.classList.add("report-id");
+
+    const createdAt = new Date(report.createdAt);
+
+    const dateText = createdAt.toLocaleDateString("fr-FR", {
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+    });
+
+    const timeText = createdAt.toLocaleTimeString("fr-FR", {
+        hour: "2-digit",
+        minute: "2-digit",
+    });
+
+    const date = document.createElement("p");
+    date.classList.add("report-date");
+
+    const dateIcon = document.createElement("i");
+    dateIcon.classList.add("fa-regular", "fa-calendar");
+    date.append(dateIcon, `${dateText} à ${timeText}`);
+
+    card.appendChild(id);
     card.appendChild(category);
     card.appendChild(title);
     card.appendChild(author);
     card.appendChild(badge);
     card.appendChild(location);
+    card.appendChild(date);
     card.appendChild(status);
     card.appendChild(description);
 
@@ -73,46 +99,61 @@ shownReports.forEach((report) => {
 
 });
 
+// Filters (a page only has some of these, the others are null)
 const reportSearch = document.getElementById("report-search");
-
-reportSearch?.addEventListener("input", () => {
-
-    const search = reportSearch.value.toLowerCase();
-    const cards = document.querySelectorAll(".report-card");
-
-    cards.forEach((card) => {
-
-        const title = card.querySelector(".report-title").textContent.toLowerCase();
-
-        if (title.includes(search)) {
-            card.style.display = "";
-        }
-        else {
-            card.style.display = "none";
-        }
-
-    });
-
-});
-
 const categoryFilter = document.getElementById("category-filter");
+const statusFilter = document.getElementById("status-filter");
+const locationFilter = document.getElementById("location-filter");
+const noResultMessage = document.getElementById("empty-message");
 
-categoryFilter?.addEventListener("change", () => {
+// ignore capitals and accents: "eclairage" finds "Éclairage"
+function normalize(text = "") {
+    return text.normalize("NFD").replace(/\p{Diacritic}/gu, "").trim().toLowerCase();
+}
 
-    const category = categoryFilter.value;
-    const cards = document.querySelectorAll(".report-card");
+// one option per different value found in the reports
+function fillFilter(select, values) {
+    const options = new Map(values.map((value) => [normalize(value), value.trim()]));
 
-    cards.forEach((card) => {
+    options.forEach((label, value) => {
+        if (value) select?.add(new Option(label, value));
+    });
+}
 
-        const badge = card.querySelector(".report-badge").textContent;
+fillFilter(statusFilter, shownReports.map((report) => report.status || "En attente"));
+fillFilter(locationFilter, shownReports.map((report) => report.location || ""));
 
-        if (category === "" || badge === category) {
-            card.style.display = "";
-        }
-        else {
-            card.style.display = "none";
-        }
+function applyFilters() {
+
+    const search = normalize(reportSearch?.value);
+    let visibleCount = 0;
+
+    // the cards are in the same order as shownReports
+    document.querySelectorAll(".report-card").forEach((card, index) => {
+
+        const report = shownReports[index];
+        const text = `${report.title} ${report.description} ${report.location}`;
+
+        const matches =
+            normalize(text).includes(search) &&
+            (!categoryFilter?.value || categoryFilter.value === (report.category || "Autre")) &&
+            (!statusFilter?.value || statusFilter.value === normalize(report.status || "En attente")) &&
+            (!locationFilter?.value || locationFilter.value === normalize(report.location));
+
+        card.hidden = !matches;
+        if (matches) visibleCount++;
 
     });
 
+    if (noResultMessage) noResultMessage.hidden = visibleCount > 0;
+
+}
+
+const filters = [reportSearch, categoryFilter, statusFilter, locationFilter].filter(Boolean);
+
+filters.forEach((filter) => filter.addEventListener("input", applyFilters));
+
+document.getElementById("clear-filters")?.addEventListener("click", () => {
+    filters.forEach((filter) => (filter.value = ""));
+    applyFilters();
 });

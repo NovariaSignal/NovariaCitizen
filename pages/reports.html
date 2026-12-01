@@ -69,7 +69,7 @@
         >
       </div>
 
-      <div class="report-tools">
+      <div class="report-tools reports-filters">
         <label class="search"
           ><i class="fa-solid fa-magnifying-glass"></i
           ><input
@@ -78,13 +78,31 @@
             placeholder="Rechercher..."
             aria-label="Rechercher un signalement"
         /></label>
-        <select id="category-filter" aria-label="Filtrer par catégorie">
-          <option value="">Toutes les catégories</option>
-          <option value="Voirie">Voirie</option>
-          <option value="Propreté">Propreté</option>
-          <option value="Éclairage">Éclairage</option>
-          <option value="Autre">Autre</option>
-        </select>
+        <label class="filter">
+          <i class="fa-solid fa-shapes" aria-hidden="true"></i>
+          <select id="category-filter" aria-label="Filtrer par catégorie">
+            <option value="">Catégories</option>
+            <option value="Voirie">Voirie</option>
+            <option value="Propreté">Propreté</option>
+            <option value="Éclairage">Éclairage</option>
+            <option value="Autre">Autre</option>
+          </select>
+        </label>
+        <label class="filter">
+          <i class="fa-solid fa-list-check" aria-hidden="true"></i>
+          <select id="status-filter" aria-label="Filtrer par statut">
+            <option value="">Statuts</option>
+          </select>
+        </label>
+        <label class="filter">
+          <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+          <select id="location-filter" aria-label="Filtrer par quartier">
+            <option value="">Quartiers</option>
+          </select>
+        </label>
+        <button class="button secondary" type="button" id="clear-filters">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i> Effacer les filtres
+        </button>
       </div>
 
       <div class="results-heading">

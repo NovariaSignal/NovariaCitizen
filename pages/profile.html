@@ -85,6 +85,15 @@
         <section class="my-reports-section">
             <h2 class="my-reports-title">Mes signalements</h2>
 
+            <div class="report-tools">
+                <label class="filter">
+                    <i class="fa-solid fa-list-check" aria-hidden="true"></i>
+                    <select id="status-filter" aria-label="Filtrer par statut">
+                        <option value="">Tous les statuts</option>
+                    </select>
+                </label>
+            </div>
+
             <div class="report-list" id="report-list" data-mine></div>
 
             <p class="empty-message">Aucun signalement pour le moment.</p>
