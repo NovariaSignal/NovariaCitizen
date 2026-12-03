@@ -66,14 +66,15 @@
           sera visible par la communauté.
         </p>
 
-        <form class="panel form-panel" id="report-form">
+        <form class="panel form-panel" id="report-form" novalidate>
           <label for="title"
             >Titre <span class="required">*</span></label
           >
           <input
             id="title"
             name="title"
-            maxlength="70"
+            minlength="5"
+            maxlength="100"
             placeholder="Ex. : Nid-de-poule sur la chaussée"
             required
           />
@@ -86,6 +87,8 @@
             <option>Voirie</option>
             <option>Propreté</option>
             <option>Éclairage</option>
+            <option>Mobilier urbain</option>
+            <option>Circulation</option>
             <option>Autre</option>
           </select>
 
@@ -96,11 +99,12 @@
             id="description"
             name="description"
             rows="4"
-            maxlength="200"
+            minlength="20"
+            maxlength="1000"
             placeholder="Décrivez le problème en détail..."
             required
           ></textarea>
-          <p><span id="count">0</span>/200 caractères</p>
+          <p><span id="count">0</span>/1000 caractères</p>
 
           <label for="location">
               Où se trouve l’incident ? <span class="required">*</span>
@@ -111,15 +115,17 @@
               <input
                   id="location"
                   name="location"
-                  maxlength="100"
+                  minlength="5"
+                  maxlength="200"
                   placeholder="Adresse ou lieu à Novaria"
                   required
               />
           </div>
-
           <button type="button" id="get-location" class="location-button">
-              <i class="fa-solid fa-magnifying-glass-location"></i>
+            <span id="location-button-text">
+              <i class="fa-solid fa-location-crosshairs"></i>
               Utiliser ma position
+            </span>
           </button>
 
           <p id="location-message"></p>
@@ -130,7 +136,7 @@
           <label class="image-field" for="image">
             <i class="fa-solid fa-camera" aria-hidden="true"></i>
             <span>Ajouter une photo</span>
-            <small>JPG, PNG ou WEBP · 1 Mo maximum</small>
+            <small>JPG, PNG ou WEBP · 5 Mo maximum</small>
             <input
               id="image"
               class="image-input"
@@ -156,7 +162,7 @@
         
         <div class="report-confirmation">
           <h2> <i class="fa-solid fa-circle-check"></i>Signalement crée avec succès !</h2>
-          <p> Numéro : <span id="report-number"></span></p>
+          <p> Réf : <span id="report-number"></span></p>
           <p> Titre : <span id="report-title"></span></p>
           <p> Catégorie : <span id="report-category"></span></p>
           <p> Localisation : <span id="report-location"></span></p>
@@ -167,6 +173,14 @@
             <span id="countdown">5</span>
             secondes
           </p>
+        </div>
+
+        <div id="form-errors" class="form-errors" hidden>
+          <p>
+            <i class="fa-solid fa-circle-exclamation"></i>
+            Veuillez corriger les erreurs suivantes :
+          </p>
+          <ul id="error-list"></ul>
         </div>
 
       </section>
