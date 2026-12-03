@@ -1,22 +1,32 @@
-// the only place that reads and writes accounts, so a database can replace localStorage later
 
-export function loadUsers() {
-    const users = JSON.parse(localStorage.getItem("users")) || [];
+import { request } from "./api/api.js";
 
-    // accounts created before ids existed get one here
-    if (users.some((u) => !u.id)) {
-        users.forEach((u) => (u.id ||= crypto.randomUUID()));
-        saveUsers(users);
+// Recuperation des utilisateurs depuis le mock backend
+export async function loadUsers() {
+
+    const response = await request("GET", "/users");
+
+    if (response.status !== 200) {
+        throw new Error("Impossible de recuperer les utilisateurs.");
     }
 
-    return users;
+    return response.data;
 }
 
-export function saveUsers(users) {
-    localStorage.setItem("users", JSON.stringify(users));
+// Creation d'un utilisateur
+export async function createUser(user) {
+
+    const response = await request("POST", "/users", user);
+
+    return response;
 }
 
+// Sauvegarde de la session utilisateur
 export function saveCurrentUser({ id, name, email }) {
-    // never keep the password in the session
-    localStorage.setItem("currentUser", JSON.stringify({ id, name, email }));
+
+    localStorage.setItem(
+        "currentUser",
+        JSON.stringify({ id, name, email })
+    );
+
 }

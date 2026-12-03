@@ -1,4 +1,4 @@
-import { loadUsers, saveUsers, saveCurrentUser } from "./users.js";
+import { createUser, saveCurrentUser } from "./users.js";
 
 const form = document.getElementById("signup-form");
 const nameInput = document.getElementById("name");
@@ -19,20 +19,34 @@ form.addEventListener("submit", async (event) => {
         return;
     }
 
-    const users = loadUsers();
+    try {
+        // Creation du compte avec le mock backend
+        const response = await createUser({
+            name,
+            email,
+            password
+        });
 
-    const exists = users.some((u) => u.email.toLowerCase() === email);
+        if (response.status === 409) {
+            message.textContent = "Cette adresse email est deja utilisee.";
+            message.style.color = "red";
+            return;
+        }
 
-    if (exists) {
-        message.textContent = "Identifiants existant";
+        if (response.status !== 201) {
+            message.textContent = "Impossible de creer le compte. Reessayez plus tard.";
+            message.style.color = "red";
+            return;
+        }
+
+        // Sauvegarde de la session
+        saveCurrentUser(response.data);
+
+        window.location.href = "../index.html";
+
+    } catch (error) {
+        message.textContent = "Une erreur est survenue. Reessayez plus tard.";
         message.style.color = "red";
-        return;
-    } else {
-        const user = { id: crypto.randomUUID(), name: name, email: email, password: password };
-        users.push(user);
-        saveUsers(users);
-
-        saveCurrentUser(user);
-        window.location.href = "../index.html"; 
+        console.error(error);
     }
-})
+});

@@ -1,31 +1,15 @@
 
-/* =========================================
-   VERIFICATION DE L'UTILISATEUR
-========================================= */
+// Import du module API
+import { request } from "./api/api.js";
 
+// Verification de l'utilisateur
 const currentUser = JSON.parse(localStorage.getItem("currentUser"));
 
 if (!currentUser) {
   window.location.replace("../pages/login.html");
 }
 
-
-/* =========================================
-   RECUPERATION DES SIGNALEMENTS
-========================================= */
-
-const reports = JSON.parse(localStorage.getItem("reports")) || [];
-
-const lastId =
-  reports.length > 0
-    ? Math.max(...reports.map((report) => report.id || 0))
-    : 0;
-
-
-/* =========================================
-   RECUPERATION DES ELEMENTS HTML
-========================================= */
-
+// Recuperation des elements HTML
 const form = document.getElementById("report-form");
 
 const descriptionInput = document.getElementById("description");
@@ -42,11 +26,7 @@ const locationInput = document.getElementById("location");
 const getLocationButton = document.getElementById("get-location");
 const locationButtonText = document.getElementById("location-button-text");
 
-
-/* =========================================
-   COMPTEUR DE CARACTERES
-========================================= */
-
+// Compteur de caracteres
 function updateCharacterCount() {
   characterCount.textContent = descriptionInput.value.length;
 }
@@ -55,11 +35,7 @@ descriptionInput.addEventListener("input", updateCharacterCount);
 
 updateCharacterCount();
 
-
-/* =========================================
-   APERCU DE L'IMAGE
-========================================= */
-
+// Apercu de l'image
 imageInput.addEventListener("change", () => {
   const image = imageInput.files[0];
 
@@ -75,23 +51,14 @@ imageInput.addEventListener("change", () => {
   }
 });
 
-
-/* =========================================
-   SUPPRESSION DE L'IMAGE
-========================================= */
-
+// Suppression de l'image
 removeImage.addEventListener("click", () => {
   imageInput.value = "";
   previewImg.src = "";
   imagePreview.hidden = true;
 });
 
-
-/* =========================================
-   GEOLOCALISATION
-========================================= */
-
-
+// Geolocalisation
 getLocationButton.addEventListener("click", () => {
   if (!navigator.geolocation) {
     locationButtonText.innerHTML =
@@ -179,6 +146,7 @@ getLocationButton.addEventListener("click", () => {
   );
 });
 
+// Affichage de l'erreur de geolocalisation
 function showLocationError() {
   getLocationButton.classList.add("is-error");
 
@@ -190,6 +158,7 @@ function showLocationError() {
   }, 5000);
 }
 
+// Reinitialisation du bouton de geolocalisation
 function resetLocationButton() {
   getLocationButton.disabled = false;
   getLocationButton.classList.remove("is-success", "is-error");
@@ -198,11 +167,7 @@ function resetLocationButton() {
     '<i class="fa-solid fa-location-crosshairs"></i> Utiliser ma position';
 }
 
-
-/* =========================================
-   AFFICHAGE DE LA CONFIRMATION
-========================================= */
-
+// Affichage de la confirmation
 function displayConfirmation(report) {
 
   document.getElementById("report-number").textContent = report.id;
@@ -227,11 +192,7 @@ function displayConfirmation(report) {
   confirmation.hidden = false;
 }
 
-
-/* =========================================
-   AFFICHAGE DES MESSAGES D'ERREUR
-========================================= */
-
+// Affichage des messages d'erreur
 function displayErrors(errors) {
 
   const errorContainer = document.getElementById("form-errors");
@@ -252,12 +213,8 @@ function displayErrors(errors) {
   errorContainer.hidden = errors.length === 0;
 }
 
-
-/* =========================================
-   SOUMISSION DU FORMULAIRE
-========================================= */
-
-form.addEventListener("submit", (e) => {
+// Soumission du formulaire
+form.addEventListener("submit", async (e) => {
 
   e.preventDefault();
 
@@ -272,30 +229,26 @@ form.addEventListener("submit", (e) => {
 
   const image = imageInput.files[0];
 
-
-  /* VALIDATION DES CHAMPS */
-
+  // Validation des champs
   const errors = [];
 
-  if (title.length < 5) {
-    errors.push("Le titre doit contenir au moins 5 caractères.");
+  if (title.length < 5 || title.length > 100) {
+    errors.push("Le titre doit contenir entre 5 et 100 caractères.");
   }
 
   if (!category) {
     errors.push("Veuillez sélectionner une catégorie.");
   }
 
-  if (description.length < 20) {
-    errors.push("La description doit contenir au moins 20 caractères.");
+  if (description.length < 20 || description.length > 1000) {
+    errors.push("La description doit contenir entre 20 et 1000 caractères.");
   }
 
-  if (location.length < 5) {
-    errors.push("Veuillez indiquer une localisation d'au moins 5 caractères.");
+  if (location.length < 5 || location.length > 200) {
+    errors.push("La localisation doit contenir entre 5 et 200 caractères.");
   }
 
-
-  /* VALIDATION DE L'IMAGE */
-
+  // Validation de l'image
   if (image) {
 
     const maxSize = 5 * 1024 * 1024;
@@ -314,9 +267,7 @@ form.addEventListener("submit", (e) => {
 
   }
 
-
-  /* AFFICHAGE DES ERREURS */
-
+  // Affichage des erreurs
   displayErrors(errors);
 
   if (errors.length > 0) {
@@ -330,63 +281,75 @@ form.addEventListener("submit", (e) => {
 
   }
 
+  // Desactivation du bouton
+  const submitButton = form.querySelector('[type="submit"]');
+  submitButton.disabled = true;
 
-  /* CREATION DU SIGNALEMENT */
+  try {
 
-  const newId = lastId + 1;
+    // Lecture de l'image
+    let imageData = null;
 
-  const report = {
+    if (image) {
+      imageData = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
 
-    userId: currentUser.id,
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => reject(new Error("Impossible de lire la photo."));
 
-    userName: currentUser.name,
+        reader.readAsDataURL(image);
+      });
+    }
 
-    id: newId,
+    // Creation du signalement
+    const report = {
 
-    title,
+      userId: currentUser.id,
 
-    category,
+      userName: currentUser.name,
 
-    description,
+      title,
 
-    location,
+      category,
 
-    image: null,
+      description,
 
-    status: "Nouveau",
+      location,
 
-    createdAt: new Date().toISOString(),
+      image: imageData,
 
-  };
+    };
 
+    // Envoi du signalement au backend
+    const response = await request("POST", "/reports", report);
 
-  /* ENREGISTREMENT DU SIGNALEMENT */
+    if (response.status !== 201) {
 
-  function saveReport() {
+      const serverError = response.data?.error;
 
-    reports.push(report);
+      const fieldErrors = serverError?.fields
+        ? Object.values(serverError.fields).flat()
+        : [];
 
-    localStorage.setItem("reports", JSON.stringify(reports));
+      throw new Error(
+        fieldErrors.length > 0
+          ? fieldErrors.join(" ")
+          : serverError?.message || "Une erreur est survenue."
+      );
 
-    const savedReports =
-      JSON.parse(localStorage.getItem("reports")) || [];
+    }
 
-    const savedReport = savedReports.find(
-      (item) => item.id === newId
-    );
+    // Recuperation du signalement enregistre
+    const savedReport = response.data;
 
     displayConfirmation(savedReport);
 
-
-    /* AFFICHAGE DE LA CONFIRMATION */
-
+    // Affichage de la confirmation
     form.style.display = "none";
 
     confirmation.style.display = "block";
 
-
-    /* COMPTE A REBOURS ET REDIRECTION */
-
+    // Compte a rebours et redirection
     let seconds = 5;
 
     const countdown = document.getElementById("countdown");
@@ -409,28 +372,20 @@ form.addEventListener("submit", (e) => {
 
     }, 1000);
 
-  }
+  } catch (error) {
 
+    // Affichage de l'erreur
+    displayErrors([error.message]);
 
-  /* LECTURE ET ENREGISTREMENT DE L'IMAGE */
+    document.getElementById("form-errors").scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
 
-  if (image) {
+  } finally {
 
-    const reader = new FileReader();
-
-    reader.onload = function () {
-
-      report.image = reader.result;
-
-      saveReport();
-
-    };
-
-    reader.readAsDataURL(image);
-
-  } else {
-
-    saveReport();
+    // Reactivation du bouton
+    submitButton.disabled = false;
 
   }
 
