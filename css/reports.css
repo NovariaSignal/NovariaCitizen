@@ -430,6 +430,14 @@
   --color: #f0bd5a;
   --color-bg: #3a2f17;
 }
+:root[data-theme="dark"] .category-furniture {
+  --color: #087e8b;
+  --color-bg: #1d3434;
+}
+:root[data-theme="dark"] .category-traffic {
+  --color: #c04b18;
+  --color-bg: #2d211a;
+}
 :root[data-theme="dark"] .category-other {
   --color: #b3a1ff;
   --color-bg: #2b2752;
