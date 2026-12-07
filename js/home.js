@@ -29,6 +29,14 @@ const categoryIcons = {
         icon: "fa-lightbulb",
         style: "yellow"
     },
+    "Mobilier urbain": {
+        icon: "fa-chair",
+        style: "turquoise"
+    },
+    "Circulation": {
+        icon: "fa-traffic-light", 
+        style: "orange"
+    },
     "Autre": {
         icon: "fa-circle-exclamation",
         style: "purple"

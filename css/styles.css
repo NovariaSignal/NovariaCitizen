@@ -408,6 +408,14 @@ h2 {
   color: #c38a22;
   background: #fff7e7;
 }
+.category-icon.turquoise {
+  color:#087e8b;
+  background:#e5f5f6; 
+}
+.category-icon.orange {
+  color:#c04b18;
+  background: #fff0e8;
+}
 .stats strong,
 .stats small {
   display: block;

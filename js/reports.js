@@ -6,6 +6,8 @@ const categoryIcones = {
     "Voirie": { icon: "fa-road", style: "road" },
     "Propreté": { icon: "fa-broom", style: "cleanliness" },
     "Éclairage": { icon: "fa-lightbulb", style: "lighting" },
+    "Mobilier urbain": {icon: "fa-chair", style: "furniture"}, 
+    "Circulation": {icon: "fa-traffic-light", style: "traffic"},
     "Autre": { icon: "fa-circle-exclamation", style: "other" }
 };
 

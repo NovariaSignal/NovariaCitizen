@@ -127,6 +127,14 @@
   --color: #96600a;
   --color-bg: #fff3d9;
 }
+.category-furniture {
+  --color: #087e8b;
+  --color-bg: #e5f5f6;
+}
+.category-traffic {
+  --color: #c04b18;
+  --color-bg: #fff0e8;
+}
 .category-other {
   --color: #6249c4;
   --color-bg: #f0edfc;
