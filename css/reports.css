@@ -431,7 +431,7 @@
   --color-bg: #3a2f17;
 }
 :root[data-theme="dark"] .category-furniture {
-  --color: #087e8b;
+  --color: #4d848a;
   --color-bg: #1d3434;
 }
 :root[data-theme="dark"] .category-traffic {
